@@ -118,7 +118,7 @@ function App() {
 
                 {/* Real Estate Description */}
                 {realEstate && (
-                  <div className="mt-6 max-w-lg mx-auto px-4 animate-fade-in text-left">
+                  <div className="mt-6 max-w-5xl mx-auto px-4 animate-fade-in text-left">
                     <p
                       className="text-zinc-400 text-xs md:text-sm leading-relaxed tracking-wide font-medium italic"
                       style={{ whiteSpace: 'pre-wrap' }}
@@ -129,7 +129,7 @@ function App() {
                 )}
               </div>
 
-              <div className="space-y-4 max-w-4xl">
+              <div className="space-y-4 max-w-5xl">
                 <div className="flex items-center justify-center gap-4 text-amber-500 font-bold tracking-[0.5em] text-xs md:text-sm">
                   <span className="w-8 md:w-12 h-px bg-amber-500/50"></span>
                   VISIONARY MEDIA SOLUTIONS
@@ -149,14 +149,14 @@ function App() {
                 </div>
 
                 <div className="mt-10 px-4 w-full">
-                  <div className="max-w-2xl mx-auto relative p-6 md:p-8 bg-zinc-900/30 backdrop-blur-md border border-zinc-800/50 rounded-2xl">
+                  <div className="max-w-5xl mx-auto relative p-6 md:p-8 bg-zinc-900/30 backdrop-blur-md border border-zinc-800/50 rounded-2xl">
                     <p className="text-base md:text-lg leading-relaxed text-gray-300 italic" style={{ fontFamily: "'DM Sans', sans-serif" }}>
                       "擁有<span className="text-amber-400 font-semibold">十年以上整合行銷經驗</span>，累積上百件成功案例，為目前網路市場最具影響力的品牌推手之一。"
                     </p>
                   </div>
                 </div>
 
-                <div className="mt-16 w-full max-w-4xl mx-auto px-4">
+                <div className="mt-16 w-full max-w-5xl mx-auto px-4">
                   <div className="relative aspect-video overflow-hidden rounded-[2rem] border-4 border-zinc-800 shadow-[0_0_50px_-12px_rgba(245,158,11,0.2)] group bg-zinc-950">
                     {/* Metallic Frame Overlay */}
                     <div className="absolute inset-0 border-[4px] border-zinc-900/50 rounded-[1.8rem] pointer-events-none z-10"></div>
