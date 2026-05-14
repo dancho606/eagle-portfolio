@@ -1,4 +1,4 @@
-import { Instagram, Facebook, Volume2, VolumeX, ChevronLeft, ChevronRight } from 'lucide-react';
+import { Instagram, Facebook, Volume2, VolumeX, ChevronLeft, ChevronRight, Play, Pause } from 'lucide-react';
 import { useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { GridCard } from './components/GridCard';
@@ -12,7 +12,20 @@ function App() {
   const [activeTab, setActiveTab] = useState<Tab>('services');
   const [currentView, setCurrentView] = useState<'main' | 'limousine' | 'webDesign'>('main');
   const [isMuted, setIsMuted] = useState(true);
+  const [isPlaying, setIsPlaying] = useState(true);
+  const videoRef = useRef<HTMLVideoElement>(null);
   const scrollContainerRef = useRef<HTMLDivElement>(null);
+
+  const togglePlay = () => {
+    if (videoRef.current) {
+      if (isPlaying) {
+        videoRef.current.pause();
+      } else {
+        videoRef.current.play();
+      }
+      setIsPlaying(!isPlaying);
+    }
+  };
 
   const scroll = (direction: 'left' | 'right') => {
     if (scrollContainerRef.current) {
@@ -35,8 +48,12 @@ function App() {
 
             {/* Top: Signature Visual Poster (Wide banner) */}
             <div className="w-full max-w-5xl mx-auto px-4">
-              <div className="relative aspect-video overflow-hidden rounded-[2rem] md:rounded-[3rem] border border-zinc-800 shadow-3xl group">
+              <div 
+                className="relative aspect-video overflow-hidden rounded-[2rem] md:rounded-[3rem] border border-zinc-800 shadow-3xl group cursor-pointer"
+                onClick={togglePlay}
+              >
                 <video
+                  ref={videoRef}
                   autoPlay
                   muted={isMuted}
                   loop
@@ -46,7 +63,18 @@ function App() {
                 >
                   <source src={hero.videoSrc} type="video/mp4" />
                 </video>
-                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-60"></div>
+                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-60 pointer-events-none"></div>
+
+                {/* Central Play/Pause Overlay */}
+                <div className={`absolute inset-0 flex items-center justify-center transition-all duration-500 pointer-events-none ${isPlaying ? 'opacity-0 scale-150' : 'opacity-100 scale-100 bg-black/20'}`}>
+                  <div className="p-6 bg-white/10 backdrop-blur-xl rounded-full border border-white/20 shadow-2xl">
+                    {!isPlaying ? (
+                      <Play className="w-12 h-12 text-white fill-white ml-1" />
+                    ) : (
+                      <Pause className="w-12 h-12 text-white fill-white" />
+                    )}
+                  </div>
+                </div>
 
                 {/* Video Controls */}
                 <button
